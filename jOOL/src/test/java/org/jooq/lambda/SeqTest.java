@@ -1575,6 +1575,19 @@ public class SeqTest {
     }
 
     @Test
+    public void testCycleSpliteratorComparator() {
+        // [#311] Repeating a sorted sequence preserves encounter order but can break sorting.
+        for (SortedSet<Integer> source : asList(new TreeSet<Integer>(), new TreeSet<Integer>(reverseOrder()))) {
+            source.addAll(asList(1, 2));
+            Spliterator<Integer> repeated = seq(source.spliterator()).cycle(2).spliterator();
+
+            assertTrue(repeated.hasCharacteristics(Spliterator.ORDERED));
+            assertFalse(repeated.hasCharacteristics(Spliterator.SORTED));
+            assertThrows(IllegalStateException.class, repeated::getComparator);
+        }
+    }
+
+    @Test
     public void testCycleNegativeTimes() {
         assertThrows(IllegalArgumentException.class, () -> Seq.of(1, 2).cycle(-1));
         assertThrows(IllegalArgumentException.class, () -> Seq.of(1, 2).cycle(-2));
