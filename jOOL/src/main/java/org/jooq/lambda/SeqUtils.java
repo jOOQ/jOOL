@@ -75,18 +75,6 @@ class SeqUtils {
             public int characteristics() {
                 return delegate.characteristics() & Spliterator.ORDERED;
             }
-            
-            @Override
-            @SuppressWarnings("unchecked")
-            public Comparator<? super U> getComparator() {
-                
-                // This implementation works with the JDK 8, as the information
-                // is really only used in 
-                // java.util.stream.StreamOpFlag.fromCharacteristics(Spliterator<?> spliterator)
-                // Currently, the point of this method is only to be used for
-                // optimisations (e.g. to avoid sorting a stream twice in a row)
-                return (Comparator) delegate.getComparator();
-            }
         }).onClose(stream::close);
     }
 
