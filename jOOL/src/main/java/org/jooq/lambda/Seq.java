@@ -202,7 +202,7 @@ public interface Seq<T> extends Stream<T>, Iterable<T>, Collectable<T> {
      */
     default Seq<Tuple2<T, T>> crossSelfJoin() {
         SeqBuffer<T> buffer = SeqBuffer.of(this);
-        return crossJoin(buffer.seq(), buffer.seq());
+        return crossJoin(buffer.seq(), buffer.seq()).onClose(this::close);
     }
 
     /**
@@ -258,7 +258,7 @@ public interface Seq<T> extends Stream<T>, Iterable<T>, Collectable<T> {
      */
     default Seq<Tuple2<T, T>> innerSelfJoin(BiPredicate<? super T, ? super T> predicate) {
         SeqBuffer<T> buffer = SeqBuffer.of(this);
-        return buffer.seq().innerJoin(buffer.seq(), predicate);
+        return buffer.seq().innerJoin(buffer.seq(), predicate).onClose(this::close);
     }
 
     /**
@@ -315,7 +315,7 @@ public interface Seq<T> extends Stream<T>, Iterable<T>, Collectable<T> {
      */
     default Seq<Tuple2<T, T>> leftOuterSelfJoin(BiPredicate<? super T, ? super T> predicate) {
         SeqBuffer<T> buffer = SeqBuffer.of(this);
-        return buffer.seq().leftOuterJoin(buffer.seq(), predicate);
+        return buffer.seq().leftOuterJoin(buffer.seq(), predicate).onClose(this::close);
     }
 
     /**
