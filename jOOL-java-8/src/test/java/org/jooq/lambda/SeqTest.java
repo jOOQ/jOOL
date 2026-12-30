@@ -3043,6 +3043,10 @@ public class SeqTest {
         test.accept(s1 -> s1.cast(Number.class));
         test.accept(s1 -> s1.sliding(1));
         test.accept(s1 -> s1.window());
+        test.accept(s1 -> s1.crossSelfJoin());
+        test.accept(s1 -> s1.innerSelfJoin(Integer::equals));
+        test.accept(s1 -> s1.leftOuterSelfJoin(Integer::equals));
+        test.accept(s1 -> s1.rightOuterSelfJoin(Integer::equals));
     }
     
     @Test
