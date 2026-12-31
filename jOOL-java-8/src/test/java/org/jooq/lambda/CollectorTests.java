@@ -42,6 +42,16 @@ import org.junit.Test;
 public class CollectorTests {
 
     @Test
+    public void testNaNPercentile() {
+        assertThrows(IllegalArgumentException.class, () -> percentile(Double.NaN));
+    }
+
+    @Test
+    public void testNaNPercentileAll() {
+        assertThrows(IllegalArgumentException.class, () -> percentileAll(Double.NaN));
+    }
+
+    @Test
     public void testVerySmallPositivePercentile() {
         for (double p : new double[] { Double.MIN_VALUE, 1e-20 }) {
             assertEquals(Optional.of(1), Stream.of(3, 1, 2).collect(percentile(p)));
