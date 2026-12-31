@@ -944,7 +944,7 @@ public class Agg {
      * Get a {@link Collector} that calculates the derived <code>PERCENTILE_DISC(percentile)</code> function given a specific ordering.
      */
     public static <T, U> Collector<T, ?, Optional<T>> percentileBy(double percentile, Function<? super T, ? extends U> function, Comparator<? super U> comparator) {
-        if (percentile < 0.0 || percentile > 1.0)
+        if (!(percentile >= 0.0 && percentile <= 1.0))
             throw new IllegalArgumentException("Percentile must be between 0.0 and 1.0");
 
         if (percentile == 0.0)
@@ -986,7 +986,7 @@ public class Agg {
      * Get a {@link Collector} that calculates the derived <code>PERCENTILE_DISC(percentile)</code> function given a specific ordering, producing multiple results.
      */
     public static <T, U> Collector<T, ?, Seq<T>> percentileAllBy(double percentile, Function<? super T, ? extends U> function, Comparator<? super U> comparator) {
-        if (percentile < 0.0 || percentile > 1.0)
+        if (!(percentile >= 0.0 && percentile <= 1.0))
             throw new IllegalArgumentException("Percentile must be between 0.0 and 1.0");
 
         if (percentile == 0.0)
